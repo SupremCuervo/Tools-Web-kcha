@@ -1,0 +1,358 @@
+Metadata-Version: 2.4
+Name: sentinelcore
+Version: 1.0.0
+Summary: Motor de Análisis de Seguridad - Combina SAST y DAST
+Home-page: https://github.com/sentinelcore/sentinelcore
+Author: SentinelCore Team
+Author-email: 
+Keywords: security,sast,dast,vulnerability,scanning,analysis
+Classifier: Development Status :: 4 - Beta
+Classifier: Intended Audience :: Developers
+Classifier: Intended Audience :: Information Technology
+Classifier: Topic :: Security
+Classifier: Topic :: Software Development :: Quality Assurance
+Classifier: License :: OSI Approved :: MIT License
+Classifier: Programming Language :: Python :: 3
+Classifier: Programming Language :: Python :: 3.10
+Classifier: Programming Language :: Python :: 3.11
+Classifier: Programming Language :: Python :: 3.12
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: requests==2.31.0
+Requires-Dist: beautifulsoup4==4.12.2
+Requires-Dist: openpyxl==3.1.2
+Requires-Dist: sqlalchemy==2.0.23
+Requires-Dist: rich==13.7.0
+Requires-Dist: pyyaml==6.0.1
+Requires-Dist: GitPython==3.1.40
+Requires-Dist: sqlparse==0.4.4
+Requires-Dist: httpx==0.25.2
+Dynamic: author
+Dynamic: classifier
+Dynamic: description
+Dynamic: description-content-type
+Dynamic: home-page
+Dynamic: keywords
+Dynamic: requires-dist
+Dynamic: requires-python
+Dynamic: summary
+
+# SentinelCore - Motor de Análisis de Seguridad
+
+SentinelCore es una herramienta minimalista de análisis de seguridad que combina análisis estático (SAST) y dinámico (DAST) para detectar vulnerabilidades en aplicaciones y código fuente.
+
+## Características Principales
+
+### Análisis Estático (SAST)
+- **Soporte multi-lenguaje**: Python, JavaScript/TypeScript, Java, C/C++, Go, PHP, Ruby, C#
+- **3 niveles de análisis**: Básico, Intermedio y Avanzado
+- **Detección de vulnerabilidades**:
+  - Contraseñas y secretos hardcodeados
+  - SQL injection
+  - XSS (Cross-Site Scripting)
+  - Validación de inputs faltante
+  - Análisis de flujo de datos
+  - Dependencias vulnerables
+  - Lógica de negocio vulnerable
+
+### Análisis Dinámico (DAST)
+- **Crawling automático** de aplicaciones web
+- **Escaneo de vulnerabilidades**:
+  - SQL injection testing
+  - XSS testing
+  - Headers de seguridad
+  - Exposición de información
+  - Autenticación débil
+  - Fuzzing avanzado (nivel avanzado)
+
+### Análisis de Base de Datos
+- Análisis de consultas SQL y NoSQL
+- Detección de conexiones inseguras
+- Pruebas de inyección SQL/NoSQL
+- Análisis de configuración de BD
+
+### Análisis de APIs REST
+- Descubrimiento de endpoints
+- Validación de métodos HTTP
+- Pruebas de rate limiting
+- Detección de documentación expuesta (Swagger/OpenAPI)
+
+### Funcionalidades Adicionales
+- **Correlación inteligente**: Une hallazgos SAST y DAST para confirmar vulnerabilidades
+- **Priorización**: Sistema de priorización basado en severidad y explotabilidad
+- **Exportación**: Reportes en Excel, JSON y HTML
+- **Historial**: Base de datos SQLite para comparar escaneos
+- **GUI**: Interfaz gráfica de escritorio con tkinter
+- **CLI**: Interfaz de línea de comandos con Rich
+- **Integración Git**: Análisis de commits y cambios
+- **Procesamiento paralelo**: Escaneo rápido de múltiples archivos
+
+## Instalación
+
+### Requisitos
+- Python 3.10 o superior
+- pip
+
+### Instalación desde código fuente
+
+```bash
+# Clonar el repositorio
+git clone https://github.com/sentinelcore/sentinelcore.git
+cd sentinelcore
+
+# Instalar dependencias
+pip install -r requirements.txt
+
+# Instalar el paquete
+pip install -e .
+```
+
+## Uso
+
+### Interfaz de Línea de Comandos (CLI)
+
+#### Análisis básico de un directorio
+```bash
+sentinelcore /ruta/al/proyecto --level basic
+```
+
+#### Análisis intermedio de una aplicación web
+```bash
+sentinelcore https://ejemplo.com --level intermediate
+```
+
+#### Análisis completo con exportación
+```bash
+sentinelcore /ruta/al/proyecto --level advanced --output ./reportes --format all
+```
+
+#### Solo análisis estático
+```bash
+sentinelcore /ruta/al/proyecto --sast-only --level intermediate
+```
+
+#### Solo análisis dinámico
+```bash
+sentinelcore https://ejemplo.com --dast-only --level advanced
+```
+
+### Interfaz Gráfica (GUI)
+
+#### Interfaz Estándar
+```bash
+sentinelcore-gui
+```
+
+#### Interfaz Tipo Videojuego (Recomendada)
+```bash
+sentinelcore-game
+```
+
+O desde Python:
+```python
+# Interfaz estándar
+from src.gui.main_window import MainWindow
+app = MainWindow()
+app.run()
+
+# Interfaz tipo videojuego (más visual e intuitiva)
+from src.gui.game_style_window import GameStyleWindow
+app = GameStyleWindow()
+app.run()
+```
+
+**Características de la interfaz tipo videojuego:**
+- 🎮 Diseño visual moderno con tema oscuro
+- 🔒 Score de seguridad gamificado (0-100)
+- 📊 Estadísticas visuales con emojis
+- 📖 Panel informativo sobre la aplicación
+- 🎨 Colores vibrantes y animaciones
+- 📝 Descripciones completas y detalladas de vulnerabilidades
+
+### Uso Programático
+
+```python
+from src.sast.engine import SASTEngine
+from src.dast.engine import DASTEngine
+from src.correlation.engine import CorrelationEngine
+
+# Análisis estático
+sast_engine = SASTEngine(analysis_level="intermediate", parallel=True)
+findings_sast = sast_engine.analyze_directory("/ruta/al/proyecto")
+
+# Análisis dinámico
+dast_engine = DASTEngine(analysis_level="intermediate")
+findings_dast = dast_engine.analyze("https://ejemplo.com")
+
+# Correlación
+correlation_engine = CorrelationEngine()
+correlated = correlation_engine.correlate(findings_sast, findings_dast)
+```
+
+## Niveles de Análisis
+
+### Nivel 1: Básico
+- Detección de patrones simples
+- Escaneo pasivo
+- Análisis básico de BD
+- **Tiempo**: < 5 minutos (proyectos medianos)
+
+### Nivel 2: Intermedio
+- Análisis de flujo de datos
+- Escaneo activo
+- Análisis profundo de BD
+- OWASP Top 10
+- **Tiempo**: 10-30 minutos
+
+### Nivel 3: Avanzado
+- Análisis profundo de flujo de datos
+- Fuzzing avanzado
+- Análisis exhaustivo de BD
+- Lógica de negocio
+- **Tiempo**: 30+ minutos
+
+## Configuración
+
+### Archivo de configuración YAML
+
+Crea un archivo `config.yaml`:
+
+```yaml
+analysis_level: intermediate
+
+sast:
+  parallel: true
+  languages:
+    - python
+    - javascript
+    - java
+
+dast:
+  timeout: 30
+  max_depth: 5
+
+database_analysis:
+  enabled: true
+  check_connections: true
+  test_injection: true
+  analyze_config: true
+```
+
+Usar configuración personalizada:
+```bash
+sentinelcore /ruta/al/proyecto --config config.yaml
+```
+
+## Lenguajes Soportados
+
+- **Python** (.py) - Análisis completo con AST
+- **JavaScript/TypeScript** (.js, .ts) - Análisis con esprima
+- **Java** (.java) - Análisis básico con patrones
+- **C/C++** (.c, .cpp, .cc, .cxx) - Análisis básico
+- **Go** (.go) - Análisis básico
+- **PHP** (.php) - Análisis básico
+- **Ruby** (.rb) - Análisis básico
+- **C#** (.cs) - Análisis básico
+
+## Estructura del Proyecto
+
+```
+sentinelcore/
+├── src/
+│   ├── sast/          # Análisis estático
+│   ├── dast/          # Análisis dinámico
+│   ├── database/      # Análisis de BD
+│   ├── correlation/   # Motor de correlación
+│   ├── export/        # Exportadores
+│   ├── config/        # Configuración
+│   ├── database/     # Base de datos
+│   ├── cli/          # Interfaz CLI
+│   └── gui/          # Interfaz gráfica
+├── config/            # Archivos de configuración
+├── rules/             # Reglas personalizadas
+├── requirements.txt
+├── setup.py
+└── README.md
+```
+
+## Exportación de Resultados
+
+### Excel
+```bash
+sentinelcore /ruta/al/proyecto --output ./reportes --format excel
+```
+
+### JSON
+```bash
+sentinelcore /ruta/al/proyecto --output ./reportes --format json
+```
+
+### HTML
+```bash
+sentinelcore /ruta/al/proyecto --output ./reportes --format html
+```
+
+### Todos los formatos
+```bash
+sentinelcore /ruta/al/proyecto --output ./reportes --format all
+```
+
+## Reglas Personalizadas
+
+Puedes crear reglas personalizadas en el directorio `rules/custom/`. Consulta la documentación de reglas para más detalles.
+
+## Integración con Git
+
+SentinelCore puede analizar cambios en Git:
+
+```python
+from src.integration.git import GitAnalyzer
+
+analyzer = GitAnalyzer()
+findings = analyzer.analyze_commit("abc123")
+```
+
+## Comparación de Escaneos
+
+Compara diferentes escaneos para ver mejoras o nuevas vulnerabilidades:
+
+```python
+from src.db.models import Database
+
+db = Database()
+comparison = db.compare_scans(scan_id_1, scan_id_2)
+```
+
+## Limitaciones
+
+- **Lenguajes**: Los parsers para Java, C/C++, Go, PHP, Ruby y C# usan análisis básico de patrones. Para análisis más profundo, considera usar parsers AST completos.
+- **Cobertura**: SentinelCore cubre OWASP Top 10 y vulnerabilidades comunes, pero no todas las vulnerabilidades posibles.
+- **DAST**: El escaneo dinámico es básico a intermedio. Para análisis más avanzados, considera herramientas especializadas.
+
+## Contribuir
+
+Las contribuciones son bienvenidas. Por favor:
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/AmazingFeature`)
+3. Commit tus cambios (`git commit -m 'Add some AmazingFeature'`)
+4. Push a la rama (`git push origin feature/AmazingFeature`)
+5. Abre un Pull Request
+
+## Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo `LICENSE` para más detalles.
+
+## Soporte
+
+Para reportar bugs o solicitar features, por favor abre un issue en GitHub.
+
+## Agradecimientos
+
+- Inspirado en SonarQube y OWASP ZAP
+- Construido con Python y las mejores prácticas de seguridad
+
+---
+
+**Nota de Seguridad**: Esta herramienta está diseñada para uso en aplicaciones propias o con autorización explícita. No uses esta herramienta en sistemas que no te pertenecen o sin permiso.
+

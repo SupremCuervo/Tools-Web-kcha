@@ -1,0 +1,4 @@
+[console_scripts]
+sentinelcore = src.cli.main:main
+sentinelcore-game = src.gui.game_style_window:main
+sentinelcore-gui = src.gui.main_window:main

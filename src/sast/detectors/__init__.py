@@ -1,0 +1,4 @@
+"""
+Detectores de vulnerabilidades estáticas
+"""
+

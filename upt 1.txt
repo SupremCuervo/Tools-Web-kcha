@@ -1,0 +1,166 @@
+================================================================================
+SENTINELCORE - REPORTE DE VULNERABILIDADES
+================================================================================
+
+Fecha de análisis: 2025-12-08 17:47:14
+Total de vulnerabilidades: 8
+
+ESTADÍSTICAS POR SEVERIDAD
+--------------------------------------------------------------------------------
+MEDIUM: 7
+INFO: 1
+
+================================================================================
+
+
+================================================================================
+VULNERABILIDAD #1
+================================================================================
+Título: Missing Security Header: X-Content-Type-Options
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El header de seguridad X-Content-Type-Options no está presente en la respuesta.
+
+Recomendación:
+Agrega el header X-Content-Type-Options a todas las respuestas HTTP.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #2
+================================================================================
+Título: Missing Security Header: X-Frame-Options
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El header de seguridad X-Frame-Options no está presente en la respuesta.
+
+Recomendación:
+Agrega el header X-Frame-Options a todas las respuestas HTTP.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #3
+================================================================================
+Título: Missing Security Header: X-XSS-Protection
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El header de seguridad X-XSS-Protection no está presente en la respuesta.
+
+Recomendación:
+Agrega el header X-XSS-Protection a todas las respuestas HTTP.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #4
+================================================================================
+Título: Missing Security Header: Strict-Transport-Security
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El header de seguridad Strict-Transport-Security no está presente en la respuesta.
+
+Recomendación:
+Agrega el header Strict-Transport-Security a todas las respuestas HTTP.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #5
+================================================================================
+Título: Missing Security Header: Content-Security-Policy
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El header de seguridad Content-Security-Policy no está presente en la respuesta.
+
+Recomendación:
+Agrega el header Content-Security-Policy a todas las respuestas HTTP.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #6
+================================================================================
+Título: Missing Security Header: Referrer-Policy
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El header de seguridad Referrer-Policy no está presente en la respuesta.
+
+Recomendación:
+Agrega el header Referrer-Policy a todas las respuestas HTTP.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #7
+================================================================================
+Título: Access Forbidden (403)
+Severidad: INFO
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+El servidor rechazó el acceso a http://sigae.upt.edu.mx con código 403 (Forbidden). Esto puede indicar protección por WAF, restricciones de acceso, o recursos que requieren autenticación.
+
+Recomendación:
+Verifica si el acceso debería estar permitido. Si es un recurso protegido, esto es esperado. Si debería ser público, revisa la configuración del servidor o WAF.
+
+--------------------------------------------------------------------------------
+
+================================================================================
+VULNERABILIDAD #8
+================================================================================
+Título: 🚨 Clickjacking - Falta de Protección X-Frame-Options
+Severidad: MEDIUM
+Detector: Unknown
+URL: http://sigae.upt.edu.mx
+
+Descripción:
+⚠️ VULNERABILIDAD MEDIA: La página no tiene protección contra Clickjacking.
+
+📋 DETALLES:
+• URL: http://sigae.upt.edu.mx
+• Problema: Falta X-Frame-Options o CSP frame-ancestors
+• Riesgo: MEDIO - Permite embedding en iframes maliciosos
+
+🔍 IMPACTO:
+• Los atacantes pueden embebar la página en un iframe
+• Pueden superponer elementos maliciosos sobre la página
+• Los usuarios pueden hacer clic en elementos ocultos
+• Puede resultar en acciones no autorizadas
+• Facilita ataques de phishing
+
+💥 EJEMPLO DE ATAQUE:
+Un atacante crea una página con:
+  <iframe src="https://victim.com/transfer"></iframe>
+  <button style="position:absolute;top:100px;left:100px">Click aquí</button>
+El usuario cree que hace clic en el botón, pero en realidad hace clic en la página embebida
+
+💡 SOLUCIÓN:
+1. Agrega header X-Frame-Options: DENY o SAMEORIGIN
+2. O usa CSP: Content-Security-Policy: frame-ancestors 'none'
+3. Para permitir embedding solo desde tu dominio: frame-ancestors 'self'
+4. Implementa en todas las páginas sensibles
+
+Recomendación:
+Agrega header X-Frame-Options: DENY o CSP frame-ancestors para prevenir clickjacking.
+
+--------------------------------------------------------------------------------

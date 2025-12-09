@@ -1,0 +1,36 @@
+# Configuración por defecto de SentinelCore
+
+analysis_level: basic
+
+languages:
+  - python
+  - javascript
+
+sast:
+  enabled: true
+  parallel: true
+  custom_rules_path: "rules/custom/"
+
+dast:
+  enabled: false
+  target_url: ""
+  timeout: 30
+  max_depth: 5
+
+database_analysis:
+  enabled: true
+  check_connections: true
+  test_injection: true
+  analyze_config: true
+
+export:
+  formats:
+    - excel
+    - json
+  output_dir: "reports/"
+
+git:
+  enabled: false
+  repo_path: "."
+  analyze_commits: false
+

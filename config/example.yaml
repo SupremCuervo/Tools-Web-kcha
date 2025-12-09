@@ -1,0 +1,49 @@
+# Configuración de ejemplo para SentinelCore
+
+# Nivel de análisis: basic, intermediate, advanced
+analysis_level: basic
+
+# Lenguajes a analizar
+languages:
+  - python
+  - javascript
+  - java
+  - cpp
+  - go
+  - php
+  - ruby
+  - csharp
+
+# Configuración SAST
+sast:
+  enabled: true
+  parallel: true
+  custom_rules_path: "rules/custom/"
+
+# Configuración DAST
+dast:
+  enabled: true
+  target_url: ""
+  timeout: 30
+  max_depth: 5
+
+# Configuración de base de datos
+database_analysis:
+  enabled: true
+  check_connections: true
+  test_injection: true
+  analyze_config: true
+
+# Exportación
+export:
+  formats:
+    - excel
+    - json
+  output_dir: "reports/"
+
+# Integración Git
+git:
+  enabled: false
+  repo_path: "."
+  analyze_commits: false
+
